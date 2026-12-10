@@ -14,7 +14,8 @@ fn it_names_each_requirement_once_cites_it_and_judges_nothing() {
 
 #[test]
 fn it_probes_the_four_exposures_and_the_wire_each_cited_by_its_section() {
-    let probed = Composed::of(LOCATIONS).probed_with(Box::new(ExecutiveOrder12333));
+    let composed = Composed::of(LOCATIONS);
+    let probed = composed.probed_with(&ExecutiveOrder12333);
     assert!(probed.title().contains("13470"), "{}", probed.title());
     assert!(probed.rows().all(|row| row.citation.starts_with("Section")));
     assert_eq!(

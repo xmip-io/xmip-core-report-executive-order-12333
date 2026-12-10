@@ -24,6 +24,7 @@ use report::{Regulation, Requirement};
 use report_exposure::{Exposure, Reach};
 
 /// Executive Order 12333.
+#[derive(Clone, Copy, Debug)]
 pub struct ExecutiveOrder12333;
 
 const REQUIREMENTS: &[&dyn Requirement] = &[
